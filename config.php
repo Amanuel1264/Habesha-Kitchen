@@ -1,33 +1,53 @@
 <?php
-define('DB_HOST', 'mysql.railway.internal');
+// =========================
+// DATABASE CONFIG (RAILWAY)
+// =========================
+define('DB_HOST', 'zephyr.proxy.rlwy.net');
 define('DB_USER', 'root');
 define('DB_PASS', 'AWLCkCcRLTRTtuSRQrdHeMKTbLzhVYQW');
 define('DB_NAME', 'railway');
-define('DB_PORT', 3306);
-// Site Configuration
+define('DB_PORT', 27853);
+
+// =========================
+// SITE CONFIGURATION
+// =========================
 define('SITE_NAME', 'Habesha Kitchen');
 define('SITE_TAGLINE', 'Authentic Ethiopian Cuisine');
-define('SITE_URL', 'http://localhost/restaurant-management-system');
+define('SITE_URL', 'https://habesha-kitchen-u25c.onrender.com'); // change after deploy
 define('CURRENCY', 'ETB');
 
-// Database Connection
-$conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+// =========================
+// DATABASE CONNECTION
+// =========================
+$conn = new mysqli(
+    DB_HOST,
+    DB_USER,
+    DB_PASS,
+    DB_NAME,
+    DB_PORT
+);
+
+// Check connection
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    die("Database Connection Failed: " . $conn->connect_error);
 }
+
+// Set charset
 $conn->set_charset("utf8mb4");
 
-// Start session
+// =========================
+// SESSION START
+// =========================
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Helper Functions
+// =========================
+// HELPER FUNCTIONS
+// =========================
+
 function sanitize($data) {
-    $data = trim($data);
-    $data = stripslashes($data);
-    $data = htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
-    return $data;
+    return htmlspecialchars(trim($data), ENT_QUOTES, 'UTF-8');
 }
 
 function isLoggedIn() {
@@ -48,7 +68,10 @@ function formatPrice($price) {
 }
 
 function setFlash($type, $message) {
-    $_SESSION['flash'] = ['type' => $type, 'message' => $message];
+    $_SESSION['flash'] = [
+        'type' => $type,
+        'message' => $message
+    ];
 }
 
 function getFlash() {
